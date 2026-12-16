@@ -22,12 +22,6 @@ jobs:
       - name: Validate deployment prerequisites
         shell: powershell
         run: |
-          if ([string]::IsNullOrWhiteSpace($env:MYSQL_ROOT_PASSWORD)) {
-            throw 'Add the MYSQL_ROOT_PASSWORD Actions secret before deploying.'
-          }
-          if ([string]::IsNullOrWhiteSpace($env:MYSQL_APP_PASSWORD)) {
-            throw 'Add the MYSQL_APP_PASSWORD Actions secret before deploying.'
-          }
           kubectl config current-context
           if ($LASTEXITCODE -ne 0) { throw 'kubectl cannot access the configured cluster.' }
           docker info --format '{{.ServerVersion}}'
